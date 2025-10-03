@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MENU KAKAROTT</title>
+  <link rel="icon" href="img/fondo2.ico" />
+  <style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+    color: #fff;
+  }
+
+  header {
+    background: #000;
+    padding: 15px;
+    text-align: center;
+    color: #ff6600;
+    font-size: 24px;
+    font-weight: bold;
+  }
+
+  nav {
+    background: #111;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+
+  nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+  }
+
+  nav a:hover { color: #ff6600; }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .card {
+    background: #222;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.4s;
+  }
+
+  .card img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    border-radius: 12px;
+    margin-bottom: 10px;
+  }
+
+  .card h1 {
+    font-size: 16px;
+    color: #ff6600;
+    margin: 5px 0;
+  }
+
+  .card p {
+    margin: 5px 0;
+    font-size: 14px;
+  }
+
+  .card button {
+    background: #ff6600;
+    border: none;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 8px;
+    font-size: 13px;
+  }
+
+  .card button:hover { background: #e65c00; }
+
+  /* Carrito pequeño */
+  .cart {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    width: 200px;
+    background: #000;
+    border: 2px solid #ff6600;
+    border-radius: 10px;
+    padding: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    box-sizing: border-box;
+    font-size: 12px;
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.6);
+    z-index: 1500;
+    display: none;
+  }
+
+  .cart.show { display: block; }
+
+  .cart h2 {
+    margin: 0 0 5px;
+    color: #ff6600;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .checkout-btn {
+    width: 100%;
+    margin-top: 6px;
+    padding: 6px;
+    background: green;
+    border: none;
+    color: white;
+    font-size: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  .checkout-btn:hover { background: darkgreen; }
+
+  /* Botón flotante 🛒 */
+  .cart-toggle {
+    position: fixed;
+    top: 15px;
+    right: 230px;
+    background: #ff6600;
+    border: none;
+    color: white;
+    padding: 10px 12px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #ff6600;
+    z-index: 2000;
+  }
+
+  /* Responsive para tablets y móviles */
+  @media (max-width: 1024px) {
+    .container {
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 15px;
+    }
+    .card img { max-width: 130px; }
+    .card h1 { font-size: 15px; }
+    .card p { font-size: 13px; }
+    .card button { font-size: 12px; padding: 6px 10px; }
+    .cart { width: 200px; max-height: 250px; font-size: 11px; top: 50px; right: 15px; }
+    .cart-toggle { right: 220px; }
+  }
+
+  @media (max-width: 768px) {
+    .container {
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      padding: 10px;
+    }
+    .card img { max-width: 120px; }
+    .card h1 { font-size: 14px; }
+    .card p { font-size: 12px; }
+    .card button { font-size: 11px; padding: 5px 8px; }
+    .cart { width: 180px; top: 60px; right: 10px; max-height: 200px; }
+    .checkout-btn { font-size: 11px; padding: 5px; }
+    .cart-toggle { right: 10px; top: 10px; }
+  }
+
+  @media (max-width: 480px) {
+    .container { grid-template-columns: 1fr; padding: 10px; }
+    .card img { max-width: 100px; }
+    .card h1 { font-size: 13px; }
+    .card p { font-size: 12px; }
+    .card button { font-size: 11px; padding: 5px 6px; }
+  }
+</style>
+
+</head>
+<body>
+  <header>🍔 MENU KAKAROTT</header>
+  <nav>
+    <a href="index.html">🏠 Inicio</a>
+    <a href="HAMBURGUESAS KAKAROTT.html">🍔 Menú</a>
+    <a href="Nequi.html">💳 Nequi</a>
+  </nav>
+
+  <!-- 🥩 CARNE -->
+  <div class="container">
+    <div class="card">
+      <img src="img/BG1.png" alt="Hamburguesa Sencilla de Carne">
+      <h1>Hamburguesa Sencilla de Carne</h1>
+      <h1>Gaseosa Personal</h1>
+      <p>$11.000</p>
+      <button onclick="addToCart('Hamburguesa de Carne Sencilla + Gaseosa Personal',11000)">Agregar</button>
+    </div>
+    <div class="card">
+      <img src="img/BG4.png" alt="Hamburguesa Doble de Carne">
+      <h1>Hamburguesa Doble de Carne</h1>
+      <h1>Gaseosa Personal</h1>
+      <p>$15.000</p>
+      <button onclick="addToCart('Hamburguesa Doble de Carne + Gaseosa Personal',15000)">Agregar</button>
+    </div>
+  </div>
+
+  <!-- 🐔 POLLO -->
+  <div class="container">
+    <div class="card">
+      <img src="img/BG2.png" alt="Hamburguesa Sencilla de Pollo">
+      <h1>Hamburguesa Sencilla de Pollo</h1>
+      <h1>Gaseosa Personal</h1>
+      <p>$11.000</p>
+      <button onclick="addToCart('Hamburguesa de Pollo Sencilla + Gaseosa Personal',11000)">Agregar</button>
+    </div>
+    <div class="card">
+      <img src="img/BG5.png" alt="Hamburguesa Doble de Pollo">
+      <h1>Hamburguesa Doble de Pollo</h1>
+      <h1>Gaseosa Personal</h1>
+      <p>$14.000</p>
+      <button onclick="addToCart('Hamburguesa Doble de Pollo + Gaseosa Personal',14000)">Agregar</button>
+    </div>
+  </div>
+
+  <!-- 🐷 CERDO -->
+  <div class="container">
+    <div class="card">
+      <img src="img/BG3.png" alt="Hamburguesa Sencilla de Cerdo">
+      <h1>Hamburguesa Sencilla de Cerdo</h1>
+      <h1>Gaseosa Personal</h1>
+      <p>$11.000</p>
+      <button onclick="addToCart('Hamburguesa de Cerdo Sencilla + Gaseosa Personal',11000)">Agregar</button>
+    </div>
+    <div class="card">
+      <img src="img/BG6.png" alt="Hamburguesa Doble de Cerdo">
+      <h1>Hamburguesa Doble de Cerdo</h1>
+      <h1>Gaseosa Personal</h1>
+      <p>$13.000</p>
+      <button onclick="addToCart('Hamburguesa Doble de Cerdo + Gaseosa Personal',13000)">Agregar</button>
+    </div>
+  </div>
+
+  <!-- Carrito -->
+  <button class="cart-toggle" onclick="toggleCart()">🛒</button>
+  <div class="cart" id="cart">
+    <h2>Carrito</h2>
+    <ul id="cart-items"></ul>
+    <p><strong>Total:</strong> $<span id="cart-total">0</span></p>
+    <button class="checkout-btn" onclick="checkout()">Enviar WhatsApp</button>
+  </div>
+
+  <script>
+    let cart = [];
+    let total = 0;
+
+    function addToCart(product, price) {
+      cart.push({product, price});
+      total += price;
+      renderCart();
+      document.getElementById("cart").classList.add("show");
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById('cart-items');
+      cartItems.innerHTML = '';
+      cart.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = `${item.product} - $${item.price}`;
+        cartItems.appendChild(li);
+      });
+      document.getElementById('cart-total').textContent = total;
+    }
+
+    function checkout() {
+      if(cart.length === 0) {
+        alert("Tu carrito está vacío 😅");
+        return;
+      }
+      let message = "Hola Kakarotto quiero pedir:%0A";
+      cart.forEach(item => {
+        message += `- ${item.product}: $${item.price}%0A`;
+      });
+      let phone = "573147778218";  
+      window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+
+      cart = [];
+      total = 0;
+      renderCart();
+      document.getElementById("cart").classList.remove("show");
+    }
+
+    function toggleCart() {
+      document.getElementById("cart").classList.toggle("show");
+    }
+  </script>
+</body>
+</html>
